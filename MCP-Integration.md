@@ -9,7 +9,7 @@ Source: `src/CAL/mcp.py`
 ## Installation
 
 ```bash
-pip install "creevo-agent-library[mcp] @ git+https://github.com/Creevo-App/creevo-agent-library.git"
+pip install "creevo-agent-library[mcp]"
 ```
 
 ---

@@ -28,7 +28,7 @@ class Logger(ABC):
 Production-ready logger for [Maxim AI](https://www.getmaxim.ai/).
 
 ```python
-from CAL import MaximLogger
+from CAL.logger import MaximLogger
 
 logger = MaximLogger(agent_name="my-agent")
 ```
@@ -62,7 +62,7 @@ Child loggers created via `create_child_logger()`:
 Logger using OpenTelemetry for [LangSmith](https://smith.langchain.com/).
 
 ```python
-from CAL import LangSmithLogger
+from CAL.logger import LangSmithLogger
 
 logger = LangSmithLogger(project_name="my-project")
 ```

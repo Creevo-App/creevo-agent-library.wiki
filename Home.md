@@ -9,13 +9,13 @@ CAL is a Python library for building agentic AI applications. It provides LLM ab
 ## Installation
 
 ```bash
-pip install git+https://github.com/Creevo-App/creevo-agent-library.git
+pip install creevo-agent-library
 ```
 
 With MCP support:
 
 ```bash
-pip install "creevo-agent-library[mcp] @ git+https://github.com/Creevo-App/creevo-agent-library.git"
+pip install "creevo-agent-library[mcp]"
 ```
 
 ---
@@ -25,21 +25,23 @@ pip install "creevo-agent-library[mcp] @ git+https://github.com/Creevo-App/creev
 ```python
 from CAL import Agent, GeminiLLM, StopTool, FullCompressionMemory
 
-llm = GeminiLLM(model='gemini-3-pro-preview', api_key=None, max_tokens=4096)
-summarizer_llm = GeminiLLM(model='gemini-3-flash-preview', api_key=None, max_tokens=2048)
+# Uses GEMINI_API_KEY env var when api_key is None
+llm = GeminiLLM(model="gemini-2.5-flash", api_key=None, max_tokens=4096)
+summarizer_llm = GeminiLLM(model="gemini-2.0-flash", api_key=None, max_tokens=2048)
 memory = FullCompressionMemory(summarizer_llm=summarizer_llm, max_tokens=50000)
 
 agent = Agent(
     llm=llm,
     system_prompt="You are a helpful assistant.",
-    max_calls=250,
+    max_calls=10,
     max_tokens=4096,
     memory=memory,
-    agent_name="my-session",
+    agent_name="my-agent",
     tools=[StopTool()]
 )
 
 result = agent.run("Hello, how can you help me?")
+print(result.content)
 ```
 
 ---

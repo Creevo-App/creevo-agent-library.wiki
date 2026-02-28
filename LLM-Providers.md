@@ -35,11 +35,21 @@ Google Gemini API via the `google-genai` SDK (v1alpha).
 
 ```python
 GeminiLLM(
-    api_key: str,     # API key (falls back to GEMINI_API_KEY env var if None)
-    model: str,       # Model name (e.g., "gemini-3-pro-preview")
-    max_tokens: int,  # Max tokens for generation
+    api_key: str,                          # API key (falls back to GEMINI_API_KEY env var if None)
+    model: str,                            # Model name (e.g., "gemini-2.5-flash")
+    max_tokens: int,                       # Max tokens for generation
+    timeout_ms: int = 20_000,              # HTTP timeout in milliseconds
+    thinking_level: Optional[str] = None,  # "minimal", "low", "medium", "high"
 )
 ```
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `api_key` | `str` | required | API key. Falls back to `GEMINI_API_KEY` env var if `None` |
+| `model` | `str` | required | Model name (e.g., `"gemini-2.5-flash"`, `"gemini-2.5-pro"`) |
+| `max_tokens` | `int` | required | Maximum output tokens |
+| `timeout_ms` | `int` | `20000` | HTTP timeout in milliseconds |
+| `thinking_level` | `str` | `None` | Extended thinking for Gemini models. Valid: `"minimal"`, `"low"`, `"medium"`, `"high"` |
 
 ### Gemini-specific behavior
 
