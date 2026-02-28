@@ -26,8 +26,8 @@ pip install "creevo-agent-library[mcp]"
 from CAL import Agent, GeminiLLM, StopTool, FullCompressionMemory
 
 # Uses GEMINI_API_KEY env var when api_key is None
-llm = GeminiLLM(model="gemini-2.5-flash", api_key=None, max_tokens=4096)
-summarizer_llm = GeminiLLM(model="gemini-2.0-flash", api_key=None, max_tokens=2048)
+llm = GeminiLLM(model="gemini-3-flash-preview", api_key=None, max_tokens=4096)
+summarizer_llm = GeminiLLM(model="gemini-3-flash-preview", api_key=None, max_tokens=2048)
 memory = FullCompressionMemory(summarizer_llm=summarizer_llm, max_tokens=50000)
 
 agent = Agent(
